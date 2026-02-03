@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✈️ Complete IATA Quiz - All Airports & Airlines</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0c2461, #1e3799, #4a69bd);
+      color: #fff;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .quiz-container {
+      max-width: 800px;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 15px;
+    }
+
+    .header h1 {
+      margin: 0;
+      color: #1abc9c;
+      font-size: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .header h2 {
+      margin: 10px 0 0 0;
+      color: #3498db;
+      font-size: 18px;
+      font-weight: normal;
+    }
+
+    /* Category Selector */
+    .category-selector {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 25px;
+      border: 1px solid rgba(52, 152, 219, 0.3);
+    }
+
+    .category-selector h3 {
+      margin-top: 0;
+      color: #f39c12;
+      text-align: center;
+    }
+
+    .category-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .cat-btn {
+      padding: 12px;
+      background: #2c3e50;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .cat-btn:hover {
+      background: #3498db;
+      transform: translateY(-2px);
+    }
+
+    .cat-btn.active {
+      background: #1abc9c;
+      box-shadow: 0 0 0 2px #16a085;
+    }
+
+    /* Game Stats */
+    .game-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: bold;
+      color: #1abc9c;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #95a5a6;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Progress */
+    .progress-container {
+      margin: 20px 0;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #34495e;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1abc9c, #3498db);
+      border-radius: 5px;
+      transition: width 0.5s ease;
+      width: 0%;
+    }
+
+    /* Question Section */
+    .question-section {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      border-left: 5px solid #3498db;
+    }
+
+    .section-label {
+      display: inline-block;
+      background: #e74c3c;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .question {
+      font-size: 24px;
+      line-height: 1.4;
+      margin: 15px 0;
+      text-align: center;
+    }
+
+    .question strong {
+      color: #f39c12;
+    }
+
+    .timer {
+      text-align: center;
+      font-size: 20px;
+      color: #f39c12;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+
+    /* Choices */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+      .game-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .category-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice-btn {
+      padding: 18px;
+      background: #2c3e50;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .choice-btn:hover {
+      background: #3498db;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .choice-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .choice-btn.correct {
+      background: #27ae60;
+      border-color: #2ecc71;
+    }
+
+    .choice-btn.wrong {
+      background: #c0392b;
+      border-color: #e74c3c;
+    }
+
+    /* Feedback */
+    .feedback {
+      text-align: center;
+      font-size: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feedback.correct {
+      background: rgba(39, 174, 96, 0.2);
+      color: #2ecc71;
+      border: 1px solid #27ae60;
+    }
+
+    .feedback.wrong {
+      background: rgba(192, 57, 43, 0.2);
+      color: #e74c3c;
+      border: 1px solid #c0392b;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .control-btn {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    #nextBtn {
+      background: #1abc9c;
+      color: white;
+    }
+
+    #nextBtn:hover {
+      background: #16a085;
+    }
+
+    #skipBtn {
+      background: #e67e22;
+      color: white;
+    }
+
+    #skipBtn:hover {
+      background: #d35400;
+    }
+
+    #restartBtn {
+      background: #95a5a6;
+      color: white;
+    }
+
+    #restartBtn:hover {
+      background: #7f8c8d;
+    }
+
+    #statsBtn {
+      background: #9b59b6;
+      color: white;
+    }
+
+    #statsBtn:hover {
+      background: #8e44ad;
+    }
+
+    /* Round Complete */
+    .round-complete {
+      text-align: center;
+      padding: 30px;
+      background: rgba(52, 152, 219, 0.1);
+      border-radius: 15px;
+      margin-top: 20px;
+      display: none;
+    }
+
+    .round-complete h2 {
+      color: #f39c12;
+      margin-top: 0;
+    }
+
+    .round-score {
+      font-size: 48px;
+      color: #2ecc71;
+      margin: 20px 0;
+      font-weight: bold;
+    }
+
+    .round-accuracy {
+      font-size: 24px;
+      color: #3498db;
+      margin-bottom: 30px;
+    }
+
+    /* Statistics Modal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: rgba(0, 0, 0, 0.95);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 700px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 2px solid #1abc9c;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      color: #1abc9c;
+    }
+
+    .close-btn {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .stat-card h3 {
+      margin: 0 0 10px 0;
+      color: #95a5a6;
+      font-size: 14px;
+    }
+
+    .stat-card .value {
+      font-size: 32px;
+      font-weight: bold;
+      color: #3498db;
+    }
+
+    .log-item {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border-left: 4px solid #3498db;
+    }
+
+    .log-question {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .log-answer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .log-correct {
+      color: #2ecc71;
+    }
+
+    .log-wrong {
+      color: #e74c3c;
+    }
+
+    /* Key Hint */
+    .key-hint {
+      text-align: center;
+      font-size: 13px;
+      color: #95a5a6;
+      margin-top: 15px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+<div class="quiz-container">
+  <!-- Header -->
+  <div class="header">
+    <h1>✈️ Complete IATA Quiz</h1>
+    <h2>260+ Airports & 40+ Airlines • 10 Questions per Round</h2>
+  </div>
+
+  <!-- Category Selector -->
+  <div class="category-selector" id="categorySelector">
+    <h3>📚 Select Quiz Category</h3>
+    <div class="category-buttons">
+      <button class="cat-btn active" data-category="all">🌍 All Categories</button>
+      <button class="cat-btn" data-category="philippines">🇵🇭 Philippines Only</button>
+      <button class="cat-btn" data-category="luzon">🏔️ Luzon Airports</button>
+      <button class="cat-btn" data-category="visayas">🏝️ Visayas Airports</button>
+      <button class="cat-btn" data-category="mindanao">🌴 Mindanao Airports</button>
+      <button class="cat-btn" data-category="international">🌎 International Airports</button>
+      <button class="cat-btn" data-category="airlines">✈️ Airlines Only</button>
+      <button class="cat-btn" data-category="asia">🗺️ Asia Airports</button>
+      <button class="cat-btn" data-category="europe">🏛️ Europe Airports</button>
+      <button class="cat-btn" data-category="america">🗽 America Airports</button>
+    </div>
+    <button id="startGameBtn" style="width:100%; margin-top:20px; padding:15px; background:#1abc9c; color:white; border:none; border-radius:10px; font-size:18px; cursor:pointer;">
+      🚀 START QUIZ
+    </button>
+  </div>
+
+  <!-- Game Stats -->
+  <div class="game-stats">
+    <div class="stat-box">
+      <div class="stat-value" id="scoreValue">0</div>
+      <div class="stat-label">Score</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value" id="roundValue">1/10</div>
+      <div class="stat-label">Question</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value" id="categoryValue">All</div>
+      <div class="stat-label">Category</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value" id="streakValue">0</div>
+      <div class="stat-label">Streak</div>
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-container">
+    <div class="progress-label">
+      <span>Round Progress</span>
+      <span id="progressText">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- Question Section -->
+  <div class="question-section" id="questionSection" style="display:none;">
+    <div class="section-label" id="sectionLabel">PHILIPPINES - LUZON</div>
+    <div class="question" id="questionText"></div>
+    <div class="timer">⏱️ Time: <span id="timerValue">30</span>s</div>
+    
+    <!-- Choices -->
+    <div class="choices-grid" id="choicesGrid"></div>
+    
+    <!-- Feedback -->
+    <div class="feedback" id="feedback"></div>
+    
+    <!-- Key Hint -->
+    <div class="key-hint">Press 1-4 on keyboard to select answer • Space to skip</div>
+    
+    <!-- Controls -->
+    <div class="controls">
+      <button class="control-btn" id="skipBtn">⏭ Skip</button>
+      <button class="control-btn" id="nextBtn" style="display:none;">➡ Next</button>
+      <button class="control-btn" id="restartBtn">🔄 Restart</button>
+      <button class="control-btn" id="statsBtn">📊 Stats</button>
+    </div>
+  </div>
+
+  <!-- Round Complete -->
+  <div class="round-complete" id="roundComplete">
+    <h2>🎉 Round Complete!</h2>
+    <div class="round-score" id="roundScore">0/10</div>
+    <div class="round-accuracy" id="roundAccuracy">0% Accuracy</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+      <button id="nextRoundBtn" style="padding:15px; background:#1abc9c; color:white; border:none; border-radius:10px; font-size:16px; cursor:pointer;">
+        🔄 Next Round
+      </button>
+      <button id="changeCategoryBtn" style="padding:15px; background:#3498db; color:white; border:none; border-radius:10px; font-size:16px; cursor:pointer;">
+        📚 Change Category
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Statistics Modal -->
+<div class="modal" id="statsModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>📊 Quiz Statistics</h2>
+      <button class="close-btn" id="closeStatsBtn">×</button>
+    </div>
+    
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>Total Score</h3>
+        <div class="value" id="statsScore">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Total Questions</h3>
+        <div class="value" id="statsQuestions">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Accuracy</h3>
+        <div class="value" id="statsAccuracy">0%</div>
+      </div>
+      <div class="stat-card">
+        <h3>Best Streak</h3>
+        <div class="value" id="statsStreak">0</div>
+      </div>
+    </div>
+    
+    <h3 style="color:#f39c12; margin-bottom:15px;">📝 Recent Answers</h3>
+    <div id="answerLog" style="max-height:300px; overflow-y:auto; padding-right:10px;">
+      <!-- Answer log will be inserted here -->
+    </div>
+  </div>
+</div>
+
+<script>
+/* ====================== COMPLETE DATA FROM PDF ====================== */
+const allData = [
+  // PHILIPPINES - LUZON (14 airports)
+  { label: "Loakan Airport / Baguio Airport", code: "BAG", section: "PHILIPPINES - LUZON", location: "Bislig City, Surigao del Sur", type: "airport" },
+  { label: "Dr. Juan C. Angara Airport / Baler Airport", code: "BQA", section: "PHILIPPINES - LUZON", location: "Baler, Aurora", type: "airport" },
+  { label: "Basco Airport", code: "BSO", section: "PHILIPPINES - LUZON", location: "Basco, Batanes", type: "airport" },
+  { label: "Clark International Airport", code: "CRK", section: "PHILIPPINES - LUZON", location: "Angeles City / Malabalac City, Pampanga", type: "airport" },
+  { label: "El Nido Airport / Lio Airport", code: "ENI", section: "PHILIPPINES - LUZON", location: "El Nido, Palawan", type: "airport" },
+  { label: "Laoag International Airport", code: "LAO", section: "PHILIPPINES - LUZON", location: "Laoag City, Ilocos Norte", type: "airport" },
+  { label: "Bicol International Airport / Legazpi Airport", code: "LGP", section: "PHILIPPINES - LUZON", location: "Daraga, Albay", type: "airport" },
+  { label: "Moises R. Espinosa Airport / Masbate Airport", code: "MBT", section: "PHILIPPINES - LUZON", location: "Masbate City, Masbate", type: "airport" },
+  { label: "Marinduque Airport", code: "MRQ", section: "PHILIPPINES - LUZON", location: "Gasan, Marinduque", type: "airport" },
+  { label: "Puerto Princesa International Airport", code: "PPS", section: "PHILIPPINES - LUZON", location: "Puerto Princesa City, Palawan", type: "airport" },
+  { label: "Tuguegarao Airport", code: "TUG", section: "PHILIPPINES - LUZON", location: "Tuguegarao City, Cagayan", type: "airport" },
+  { label: "Francisco B. Reyes Airport / Busuanga Airport", code: "USU", section: "PHILIPPINES - LUZON", location: "Busuanga, Palawan", type: "airport" },
+  { label: "Virac Airport", code: "VRC", section: "PHILIPPINES - LUZON", location: "Virac, Catanduanes", type: "airport" },
+  { label: "Naga Airport", code: "WNP", section: "PHILIPPINES - LUZON", location: "Naga City, Camarines Sur", type: "airport" },
+
+  // PHILIPPINES - VISAYAS (10 airports)
+  { label: "Bacolod-Silay International Airport", code: "BCD", section: "PHILIPPINES - VISAYAS", location: "Silay City, Negros Occidental", type: "airport" },
+  { label: "Mactan-Cebu International Airport", code: "CEB", section: "PHILIPPINES - VISAYAS", location: "Lapu-Lapu City, Cebu", type: "airport" },
+  { label: "Sibulan Airport / Dumaguete Airport", code: "DGT", section: "PHILIPPINES - VISAYAS", location: "Dumaguete City, Negros Oriental", type: "airport" },
+  { label: "Iloilo International Airport", code: "ILO", section: "PHILIPPINES - VISAYAS", location: "Cabatuan, Iloilo", type: "airport" },
+  { label: "Kalibo International Airport", code: "KLO", section: "PHILIPPINES - VISAYAS", location: "Kalibo, Aklan", type: "airport" },
+  { label: "Godofredo P. Ramos Airport / Caticlan Airport", code: "MPH", section: "PHILIPPINES - VISAYAS", location: "Malay, Aklan", type: "airport" },
+  { label: "Ormoc Airport", code: "OMC", section: "PHILIPPINES - VISAYAS", location: "Ormoc City, Leyte", type: "airport" },
+  { label: "Roxas Airport", code: "RXS", section: "PHILIPPINES - VISAYAS", location: "Roxas City, Capiz", type: "airport" },
+  { label: "Tagbilaran Airport", code: "TAG", section: "PHILIPPINES - VISAYAS", location: "Tagbilaran City, Bohol", type: "airport" },
+  { label: "Daniel Z. Romualdez Airport / Tacloban Airport", code: "TAC", section: "PHILIPPINES - VISAYAS", location: "Tacloban City, Leyte", type: "airport" },
+
+  // PHILIPPINES - MINDANAO (14 airports)
+  { label: "Bislig Airport", code: "BPH", section: "PHILIPPINES - MINDANAO", location: "Bislig City, Surigao del Sur", type: "airport" },
+  { label: "Bancasi Airport / Butuan Airport", code: "BUX", section: "PHILIPPINES - MINDANAO", location: "Butuan City, Agusan del Norte", type: "airport" },
+  { label: "Cotabato Airport / Awang Airport", code: "CBO", section: "PHILIPPINES - MINDANAO", location: "Datu Odin Sinsuat, Maguindanao del Norte", type: "airport" },
+  { label: "Laguindingan International Airport / Cagayan de Oro Airport", code: "CGY", section: "PHILIPPINES - MINDANAO", location: "Laguindingan, Misamis Oriental", type: "airport" },
+  { label: "Dipolog Airport", code: "DPL", section: "PHILIPPINES - MINDANAO", location: "Dipolog City, Zamboanga del Norte", type: "airport" },
+  { label: "Francisco Bangoy International Airport / Davao International Airport", code: "DVO", section: "PHILIPPINES - MINDANAO", location: "Davao City, Davao del Sur", type: "airport" },
+  { label: "Sayak Airport / Siargao Airport", code: "IAO", section: "PHILIPPINES - MINDANAO", location: "Del Carmen, Surigao del Norte", type: "airport" },
+  { label: "Jolo Airport", code: "JOL", section: "PHILIPPINES - MINDANAO", location: "Jolo, Sulu", type: "airport" },
+  { label: "Mati Airport", code: "MXI", section: "PHILIPPINES - MINDANAO", location: "Mati City, Davao Oriental", type: "airport" },
+  { label: "Ozamiz Airport / Labo Airport", code: "OZC", section: "PHILIPPINES - MINDANAO", location: "Ozamiz City, Misamis Occidental", type: "airport" },
+  { label: "Pagadian Airport", code: "PAG", section: "PHILIPPINES - MINDANAO", location: "Pagadian City, Zamboanga del Sur", type: "airport" },
+  { label: "Surigao Airport", code: "SUG", section: "PHILIPPINES - MINDANAO", location: "Surigao City, Surigao del Norte", type: "airport" },
+  { label: "Sanga-Sanga Airport / Tawi-Tawi Airport", code: "TWT", section: "PHILIPPINES - MINDANAO", location: "Bongao, Tawi-Tawi", type: "airport" },
+  { label: "Zamboanga International Airport", code: "ZAM", section: "PHILIPPINES - MINDANAO", location: "Zamboanga City", type: "airport" },
+
+  // PHILIPPINES - ADDITIONAL (7 airports)
+  { label: "Catarman National Airport", code: "CRM", section: "PHILIPPINES - ADDITIONAL", location: "Catarman, Northern Samar", type: "airport" },
+  { label: "Calbayog Airport", code: "CYP", section: "PHILIPPINES - ADDITIONAL", location: "Calbayog City, Samar", type: "airport" },
+  { label: "Cauayan Airport", code: "CYZ", section: "PHILIPPINES - ADDITIONAL", location: "Cauayan City, Isabela", type: "airport" },
+  { label: "General Santos International Airport", code: "GES", section: "PHILIPPINES - ADDITIONAL", location: "General Santos City, South Cotabato", type: "airport" },
+  { label: "Ninoy Aquino International Airport", code: "MNL", section: "PHILIPPINES - ADDITIONAL", location: "Parañaque City, Metro Manila", type: "airport" },
+  { label: "Subic Bay International Airport", code: "SFS", section: "PHILIPPINES - ADDITIONAL", location: "Subic Bay Freeport Zone, Zambales", type: "airport" },
+  { label: "San Jose Airport", code: "SJI", section: "PHILIPPINES - ADDITIONAL", location: "San Jose, Occidental Mindoro", type: "airport" },
+
+  // INTERNATIONAL - ASIA (42 airports)
+  { label: "Abu Dhabi International Airport", code: "AUH", section: "INTERNATIONAL - ASIA", location: "Abu Dhabi, United Arab Emirates", type: "airport" },
+  { label: "Bahrain International Airport", code: "BAH", section: "INTERNATIONAL - ASIA", location: "Muharraq, Bahrain", type: "airport" },
+  { label: "Beirut-Rafic Hariri International Airport / Beirut Airport", code: "BEY", section: "INTERNATIONAL - ASIA", location: "Beirut, Lebanon", type: "airport" },
+  { label: "Suvarnabhumi Airport / Bangkok Airport", code: "BKK", section: "INTERNATIONAL - ASIA", location: "Samut Prakan, Thailand", type: "airport" },
+  { label: "Kempegowda International Airport / Bengaluru Airport", code: "BLR", section: "INTERNATIONAL - ASIA", location: "Karnataka, India", type: "airport" },
+  { label: "Chhatrapati Shivaji Maharaj International Airport / Mumbai Airport", code: "BOM", section: "INTERNATIONAL - ASIA", location: "Maharashtra, India", type: "airport" },
+  { label: "Guangzhou Baiyun International Airport", code: "CAN", section: "INTERNATIONAL - ASIA", location: "Guangdong, China", type: "airport" },
+  { label: "Soekarno-Hatta International Airport / Jakarta Airport", code: "CGK", section: "INTERNATIONAL - ASIA", location: "Banten, Indonesia", type: "airport" },
+  { label: "Shah Amanat International Airport", code: "CGP", section: "INTERNATIONAL - ASIA", location: "Chattogram, Bangladesh", type: "airport" },
+  { label: "Bandaranaike International Airport / Colombo Airport", code: "CMB", section: "INTERNATIONAL - ASIA", location: "Western Province, Sri Lanka", type: "airport" },
+  { label: "Cochin International Airport / Kochi Airport", code: "COK", section: "INTERNATIONAL - ASIA", location: "Kerala, India", type: "airport" },
+  { label: "Damascus International Airport", code: "DAM", section: "INTERNATIONAL - ASIA", location: "Rif Dimashq, Syria", type: "airport" },
+  { label: "Indira Gandhi International Airport / Delhi Airport", code: "DEL", section: "INTERNATIONAL - ASIA", location: "Delhi, India", type: "airport" },
+  { label: "Hamad International Airport", code: "DOH", section: "INTERNATIONAL - ASIA", location: "Doha, Qatar", type: "airport" },
+  { label: "I Gusti Ngurah Rai International Airport / Bali International Airport", code: "DPS", section: "INTERNATIONAL - ASIA", location: "Bali, Indonesia", type: "airport" },
+  { label: "Dubai International Airport", code: "DXB", section: "INTERNATIONAL - ASIA", location: "Dubai, United Arab Emirates", type: "airport" },
+  { label: "Fukuoka Airport", code: "FUK", section: "INTERNATIONAL - ASIA", location: "Fukuoka, Japan", type: "airport" },
+  { label: "Gimpo International Airport", code: "GMP", section: "INTERNATIONAL - ASIA", location: "Seoul, South Korea", type: "airport" },
+  { label: "Hong Kong International Airport / Chek Lap Kok Airport", code: "HKG", section: "INTERNATIONAL - ASIA", location: "New Territories, Hong Kong SAR, China", type: "airport" },
+  { label: "Phuket International Airport", code: "HKT", section: "INTERNATIONAL - ASIA", location: "Phuket, Thailand", type: "airport" },
+  { label: "Haneda Airport", code: "HND", section: "INTERNATIONAL - ASIA", location: "Tokyo, Japan", type: "airport" },
+  { label: "Rajiv Gandhi International Airport / Hyderabad Airport", code: "HYD", section: "INTERNATIONAL - ASIA", location: "Telangana, India", type: "airport" },
+  { label: "Incheon International Airport", code: "ICN", section: "INTERNATIONAL - ASIA", location: "Incheon, South Korea", type: "airport" },
+  { label: "Imam Khomeini International Airport", code: "IKA", section: "INTERNATIONAL - ASIA", location: "Tehran, Iran", type: "airport" },
+  { label: "Istanbul Airport", code: "IST", section: "INTERNATIONAL - ASIA", location: "Istanbul, Türkiye", type: "airport" },
+  { label: "King Abdulaziz International Airport / Jeddah Airport", code: "JED", section: "INTERNATIONAL - ASIA", location: "Makkah Province, Saudi Arabia", type: "airport" },
+  { label: "Jinnah International Airport / Karachi Airport", code: "KHI", section: "INTERNATIONAL - ASIA", location: "Sindh, Pakistan", type: "airport" },
+  { label: "Kansai International Airport", code: "KIX", section: "INTERNATIONAL - ASIA", location: "Osaka, Japan", type: "airport" },
+  { label: "Tribhuvan International Airport / Kathmandu Airport", code: "KTM", section: "INTERNATIONAL - ASIA", location: "Kathmandu, Nepal", type: "airport" },
+  { label: "Kuala Lumpur International Airport", code: "KUL", section: "INTERNATIONAL - ASIA", location: "Selangor, Malaysia", type: "airport" },
+  { label: "Kuwait International Airport", code: "KWI", section: "INTERNATIONAL - ASIA", location: "Al Farwaniyah, Kuwait", type: "airport" },
+  { label: "Prince Mohammad bin Abdulaziz International Airport / Madinah Airport", code: "MED", section: "INTERNATIONAL - ASIA", location: "Al Madinah, Saudi Arabia", type: "airport" },
+  { label: "Muscat International Airport", code: "MCT", section: "INTERNATIONAL - ASIA", location: "Muscat, Oman", type: "airport" },
+  { label: "Chubu Central International Airport / Nagoya Airport", code: "NGO", section: "INTERNATIONAL - ASIA", location: "Aichi, Japan", type: "airport" },
+  { label: "Narita International Airport", code: "NRT", section: "INTERNATIONAL - ASIA", location: "Chiba, Japan", type: "airport" },
+  { label: "Beijing Capital International Airport", code: "PEK", section: "INTERNATIONAL - ASIA", location: "Beijing, China", type: "airport" },
+  { label: "Bacha Khan International Airport / Peshawar International Airport", code: "PEW", section: "INTERNATIONAL - ASIA", location: "Peshawar, Pakistan", type: "airport" },
+  { label: "King Khalid International Airport / Riyadh Airport", code: "RUH", section: "INTERNATIONAL - ASIA", location: "Riyadh Province, Saudi Arabia", type: "airport" },
+  { label: "Sharjah International Airport", code: "SHJ", section: "INTERNATIONAL - ASIA", location: "Sharjah, United Arab Emirates", type: "airport" },
+  { label: "Singapore Changi Airport", code: "SIN", section: "INTERNATIONAL - ASIA", location: "Singapore", type: "airport" },
+  { label: "Trivandrum International Airport / Thiruvananthapuram Airport", code: "TRV", section: "INTERNATIONAL - ASIA", location: "Kerala, India", type: "airport" },
+
+  // INTERNATIONAL - EUROPE (18 airports)
+  { label: "Amsterdam Airport Schiphol / Schiphol Airport", code: "AMS", section: "INTERNATIONAL - EUROPE", location: "North Holland, Netherlands", type: "airport" },
+  { label: "Stockholm Arlanda Airport", code: "ARN", section: "INTERNATIONAL - EUROPE", location: "Stockholm County, Sweden", type: "airport" },
+  { label: "Athens International Airport / Eleftherios Venizelos Airport", code: "ATH", section: "INTERNATIONAL - EUROPE", location: "Attica, Greece", type: "airport" },
+  { label: "Barcelona-El Prat Airport / El Prat Airport", code: "BCN", section: "INTERNATIONAL - EUROPE", location: "Catalonia, Spain", type: "airport" },
+  { label: "Budapest Ferenc Liszt International Airport", code: "BUD", section: "INTERNATIONAL - EUROPE", location: "Pest County, Hungary", type: "airport" },
+  { label: "Cologne Bonn Airport", code: "CGN", section: "INTERNATIONAL - EUROPE", location: "North Rhine-Westphalia, Germany", type: "airport" },
+  { label: "Düsseldorf Airport", code: "DUS", section: "INTERNATIONAL - EUROPE", location: "North Rhine-Westphalia, Germany", type: "airport" },
+  { label: "Leonardo da Vinci-Fiumicino Airport / Rome Fiumicino Airport", code: "FCO", section: "INTERNATIONAL - EUROPE", location: "Lazio, Italy", type: "airport" },
+  { label: "Frankfurt Airport", code: "FRA", section: "INTERNATIONAL - EUROPE", location: "Hesse, Germany", type: "airport" },
+  { label: "Hamburg Airport", code: "HAM", section: "INTERNATIONAL - EUROPE", location: "Hamburg, Germany", type: "airport" },
+  { label: "Helsinki Airport", code: "HEL", section: "INTERNATIONAL - EUROPE", location: "Uusimaa, Finland", type: "airport" },
+  { label: "London Gatwick Airport", code: "LGW", section: "INTERNATIONAL - EUROPE", location: "West Sussex, United Kingdom", type: "airport" },
+  { label: "Humberto Delgado Airport / Lisbon Airport", code: "LIS", section: "INTERNATIONAL - EUROPE", location: "Lisbon, Portugal", type: "airport" },
+  { label: "London Heathrow Airport / Heathrow Airport", code: "LHR", section: "INTERNATIONAL - EUROPE", location: "Greater London, United Kingdom", type: "airport" },
+  { label: "Adolfo Suárez Madrid-Barajas Airport / Madrid Airport", code: "MAD", section: "INTERNATIONAL - EUROPE", location: "Community of Madrid, Spain", type: "airport" },
+  { label: "Munich Airport / Franz Josef Strauss Airport", code: "MUC", section: "INTERNATIONAL - EUROPE", location: "Bavaria, Germany", type: "airport" },
+  { label: "Vienna International Airport / Schwechat Airport", code: "VIE", section: "INTERNATIONAL - EUROPE", location: "Schwechat, Austria", type: "airport" },
+  { label: "Zurich Airport", code: "ZRH", section: "INTERNATIONAL - EUROPE", location: "Zurich, Switzerland", type: "airport" },
+
+  // INTERNATIONAL - AFRICA (2 airports)
+  { label: "Borg El Arab International Airport", code: "ALY", section: "INTERNATIONAL - AFRICA", location: "Alexandria, Egypt", type: "airport" },
+  { label: "O.R. Tambo International Airport / Johannesburg Airport", code: "JNB", section: "INTERNATIONAL - AFRICA", location: "Gauteng, South Africa", type: "airport" },
+
+  // INTERNATIONAL - NORTH AMERICA (12 airports)
+  { label: "Hartsfield-Jackson Atlanta International Airport / Atlanta Airport", code: "ATL", section: "INTERNATIONAL - NORTH AMERICA", location: "Georgia, United States of America", type: "airport" },
+  { label: "Dallas Fort Worth International Airport", code: "DFW", section: "INTERNATIONAL - NORTH AMERICA", location: "Texas, United States of America", type: "airport" },
+  { label: "John F. Kennedy International Airport", code: "JFK", section: "INTERNATIONAL - NORTH AMERICA", location: "New York, United States of America", type: "airport" },
+  { label: "Harry Reid International Airport / Las Vegas Airport", code: "LAS", section: "INTERNATIONAL - NORTH AMERICA", location: "Nevada, United States of America", type: "airport" },
+  { label: "Los Angeles International Airport", code: "LAX", section: "INTERNATIONAL - NORTH AMERICA", location: "California, United States of America", type: "airport" },
+  { label: "O'Hare International Airport / Chicago O'Hare", code: "ORD", section: "INTERNATIONAL - NORTH AMERICA", location: "Illinois, United States of America", type: "airport" },
+  { label: "Chicago Rockford International Airport", code: "RFD", section: "INTERNATIONAL - NORTH AMERICA", location: "Illinois, United States of America", type: "airport" },
+  { label: "Seattle-Tacoma International Airport / Sea-Tac Airport", code: "SEA", section: "INTERNATIONAL - NORTH AMERICA", location: "Washington, United States of America", type: "airport" },
+  { label: "San Francisco International Airport", code: "SFO", section: "INTERNATIONAL - NORTH AMERICA", location: "California, United States of America", type: "airport" },
+  { label: "Montréal-Trudeau International Airport", code: "YUL", section: "INTERNATIONAL - NORTH AMERICA", location: "Quebec, Canada", type: "airport" },
+  { label: "Vancouver International Airport", code: "YVR", section: "INTERNATIONAL - NORTH AMERICA", location: "British Columbia, Canada", type: "airport" },
+  { label: "Toronto Pearson International Airport", code: "YYZ", section: "INTERNATIONAL - NORTH AMERICA", location: "Ontario, Canada", type: "airport" },
+
+  // INTERNATIONAL - OCEANIA (5 airports)
+  { label: "Auckland Airport", code: "AKL", section: "INTERNATIONAL - OCEANIA", location: "Auckland, New Zealand", type: "airport" },
+  { label: "Brisbane Airport", code: "BNE", section: "INTERNATIONAL - OCEANIA", location: "Queensland, Australia", type: "airport" },
+  { label: "Melbourne Airport / Tullamarine Airport", code: "MEL", section: "INTERNATIONAL - OCEANIA", location: "Victoria, Australia", type: "airport" },
+  { label: "Perth Airport", code: "PER", section: "INTERNATIONAL - OCEANIA", location: "Western Australia, Australia", type: "airport" },
+  { label: "Sydney Kingsford Smith Airport", code: "SYD", section: "INTERNATIONAL - OCEANIA", location: "New South Wales, Australia", type: "airport" },
+
+  // INTERNATIONAL - SOUTH AMERICA (2 airports)
+  { label: "El Dorado International Airport", code: "BOG", section: "INTERNATIONAL - SOUTH AMERICA", location: "Bogota, Colombia", type: "airport" },
+  { label: "Coposa Airport", code: "CPP", section: "INTERNATIONAL - SOUTH AMERICA", location: "Tarapacá, Chile", type: "airport" },
+
+  // AIRLINES - PHILIPPINES (7 airlines)
+  { label: "PAL Express", code: "2P", section: "AIRLINES - PHILIPPINES", location: "", type: "airline" },
+  { label: "Sunlight Air", code: "2R", section: "AIRLINES - PHILIPPINES", location: "", type: "airline" },
+  { label: "Cebu Pacific Air", code: "5J", section: "AIRLINES - PHILIPPINES", location: "", type: "airline" },
+  { label: "Cebgo", code: "DG", section: "AIRLINES - PHILIPPINES", location: "", type: "airline" },
+  { label: "Philippine Airlines", code: "PR", section: "AIRLINES - PHILIPPINES", location: "", type: "airline" },
+  { label: "AirSWIFT", code: "T6", section: "AIRLINES - PHILIPPINES", location: "", type: "airline" },
+  { label: "Philippine AirAsia", code: "Z2", section: "AIRLINES - PHILIPPINES", location: "", type: "airline" },
+
+  // AIRLINES - AFRICA (4 airlines)
+  { label: "Ethiopian Airlines", code: "ET", section: "AIRLINES - AFRICA", location: "", type: "airline" },
+  { label: "EgyptAir", code: "MS", section: "AIRLINES - AFRICA", location: "", type: "airline" },
+  { label: "South African Airways", code: "SA", section: "AIRLINES - AFRICA", location: "", type: "airline" },
+  { label: "Tunisair", code: "TU", section: "AIRLINES - AFRICA", location: "", type: "airline" },
+
+  // AIRLINES - ASIA (27 airlines)
+  { label: "Air India", code: "AI", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "EVA Air", code: "BR", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "China Airlines", code: "CI", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Cathay Pacific", code: "CX", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "China Southern Airlines", code: "CZ", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Emirates", code: "EK", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Garuda Indonesia", code: "GA", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Central Airlines", code: "I9", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Iran Air", code: "IR", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Japan Airlines", code: "JL", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Aero Nomad Airlines", code: "KA", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Korean Air", code: "KE", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "EL AL Israel Airlines", code: "LY", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Malaysia Airlines", code: "MH", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "China Eastern Airlines", code: "MU", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Air Macau", code: "NX", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Bangkok Airways", code: "PG", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Pakistan International Airlines", code: "PK", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Qatar Airways", code: "QR", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Royal Jordanian", code: "RJ", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "AirBridgeCargo Airlines", code: "RU", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Singapore Airlines", code: "SQ", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Saudia", code: "SV", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Thai Airways International", code: "TG", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Turkish Airlines", code: "TK", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "SriLankan Airlines", code: "UL", section: "AIRLINES - ASIA", location: "", type: "airline" },
+  { label: "Vietnam Airlines", code: "VN", section: "AIRLINES - ASIA", location: "", type: "airline" },
+
+  // AIRLINES - OCEANIA (2 airlines)
+  { label: "Air New Zealand", code: "NZ", section: "AIRLINES - OCEANIA", location: "", type: "airline" },
+  { label: "Qantas", code: "QF", section: "AIRLINES - OCEANIA", location: "", type: "airline" },
+
+  // AIRLINES - SOUTH AMERICA (5 airlines)
+  { label: "Aeroméxico", code: "AM", section: "AIRLINES - SOUTH AMERICA", location: "", type: "airline" },
+  { label: "Aerolíneas Argentinas", code: "AR", section: "AIRLINES - SOUTH AMERICA", location: "", type: "airline" },
+  { label: "Avianca", code: "AV", section: "AIRLINES - SOUTH AMERICA", location: "", type: "airline" },
+  { label: "LATAM Brasil", code: "JJ", section: "AIRLINES - SOUTH AMERICA", location: "", type: "airline" },
+  { label: "LATAM Airlines", code: "LA", section: "AIRLINES - SOUTH AMERICA", location: "", type: "airline" }
+];
+
+/* ====================== QUIZ ENGINE ====================== */
+let currentQuestions = [];
+let currentQuestionIndex = 0;
+let score = 0;
+let totalQuestions = 0;
+let correctAnswers = 0;
+let currentStreak = 0;
+let bestStreak = 0;
+let roundScore = 0;
+let answerLog = [];
+let timerInterval = null;
+let timeLeft = 30;
+let selectedCategory = "all";
+
+// Filter data based on category
+function filterDataByCategory(category) {
+  switch(category) {
+    case "all":
+      return allData;
+    case "philippines":
+      return allData.filter(item => 
+        item.section.includes("PHILIPPINES") || item.section.includes("AIRLINES - PHILIPPINES")
+      );
+    case "luzon":
+      return allData.filter(item => item.section === "PHILIPPINES - LUZON");
+    case "visayas":
+      return allData.filter(item => item.section === "PHILIPPINES - VISAYAS");
+    case "mindanao":
+      return allData.filter(item => item.section === "PHILIPPINES - MINDANAO");
+    case "international":
+      return allData.filter(item => 
+        item.section.includes("INTERNATIONAL") && item.type === "airport"
+      );
+    case "airlines":
+      return allData.filter(item => item.type === "airline");
+    case "asia":
+      return allData.filter(item => 
+        item.section === "INTERNATIONAL - ASIA" || 
+        item.section === "AIRLINES - ASIA"
+      );
+    case "europe":
+      return allData.filter(item => 
+        item.section === "INTERNATIONAL - EUROPE"
+      );
+    case "america":
+      return allData.filter(item => 
+        item.section.includes("AMERICA")
+      );
+    default:
+      return allData;
+  }
+}
+
+// Shuffle array
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+// Start new round with 10 questions
+function startNewRound() {
+  const filteredData = filterDataByCategory(selectedCategory);
+  if (filteredData.length < 4) {
+    alert("Not enough items in this category. Please select another category.");
+    return;
+  }
+  
+  // Select 10 random questions
+  currentQuestions = shuffleArray([...filteredData]).slice(0, 10);
+  currentQuestionIndex = 0;
+  roundScore = 0;
+  
+  document.getElementById('categorySelector').style.display = 'none';
+  document.getElementById('questionSection').style.display = 'block';
+  document.getElementById('roundComplete').style.display = 'none';
+  
+  document.getElementById('categoryValue').textContent = 
+    selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1);
+  
+  loadQuestion();
+}
+
+// Load current question
+function loadQuestion() {
+  if (currentQuestionIndex >= currentQuestions.length) {
+    endRound();
+    return;
+  }
+  
+  clearInterval(timerInterval);
+  timeLeft = 30;
+  document.getElementById('timerValue').textContent = timeLeft;
+  
+  const item = currentQuestions[currentQuestionIndex];
+  const askForCode = Math.random() < 0.5;
+  const correct = askForCode ? item.code : item.label;
+  
+  // Update section label
+  document.getElementById('sectionLabel').textContent = item.section;
+  
+  // Update question text
+  if (item.type === "airport") {
+    document.getElementById('questionText').innerHTML = askForCode
+      ? `What is the IATA code for <strong>${item.label}</strong> ${item.location ? `(${item.location})` : ''}?`
+      : `Airport with code <strong>${item.code}</strong> is located in which city/country?`;
+  } else {
+    document.getElementById('questionText').innerHTML = askForCode
+      ? `What is the IATA code for <strong>${item.label}</strong>?`
+      : `Which airline has the IATA code <strong>${item.code}</strong>?`;
+  }
+  
+  // Generate choices
+  const choicesGrid = document.getElementById('choicesGrid');
+  choicesGrid.innerHTML = '';
+  
+  // Get 3 distractors from same category
+  const distractors = shuffleArray(
+    filterDataByCategory(selectedCategory)
+      .filter(d => (askForCode ? d.code : d.label) !== correct && d.type === item.type)
+  ).slice(0, 3);
+  
+  const options = shuffleArray([
+    correct,
+    ...distractors.map(d => askForCode ? d.code : d.label)
+  ]);
+  
+  options.forEach((option, index) => {
+    const button = document.createElement('button');
+    button.className = 'choice-btn';
+    button.textContent = `${index + 1}. ${option}`;
+    button.dataset.value = option;
+    button.onclick = () => checkAnswer(option, correct, item);
+    choicesGrid.appendChild(button);
+  });
+  
+  // Update progress
+  const progress = ((currentQuestionIndex) / currentQuestions.length) * 100;
+  document.getElementById('progressFill').style.width = `${progress}%`;
+  document.getElementById('progressText').textContent = `${Math.round(progress)}%`;
+  document.getElementById('roundValue').textContent = `${currentQuestionIndex + 1}/${currentQuestions.length}`;
+  
+  // Start timer
+  startTimer();
+  
+  // Reset feedback and next button
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('nextBtn').style.display = 'none';
+  document.getElementById('skipBtn').style.display = 'block';
+}
+
+// Timer function
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    document.getElementById('timerValue').textContent = timeLeft;
+    
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      handleTimeout();
+    }
+  }, 1000);
+}
+
+function handleTimeout() {
+  const item = currentQuestions[currentQuestionIndex];
+  const askForCode = Math.random() < 0.5;
+  const correct = askForCode ? item.code : item.label;
+  
+  answerLog.push({
+    question: document.getElementById('questionText').innerHTML,
+    selected: "TIME OUT",
+    correct: correct,
+    isCorrect: false
+  });
+  
+  totalQuestions++;
+  
+  const feedback = document.getElementById('feedback');
+  feedback.className = 'feedback wrong';
+  feedback.innerHTML = `⏰ Time's up! The correct answer was: <strong>${correct}</strong>`;
+  
+  // Mark correct button
+  const buttons = document.querySelectorAll('.choice-btn');
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    if (btn.dataset.value === correct) {
+      btn.classList.add('correct');
+    }
+  });
+  
+  currentStreak = 0;
+  document.getElementById('streakValue').textContent = currentStreak;
+  
+  document.getElementById('skipBtn').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'block';
+}
+
+// Check answer
+function checkAnswer(selected, correct, item) {
+  clearInterval(timerInterval);
+  
+  const buttons = document.querySelectorAll('.choice-btn');
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    if (btn.dataset.value === correct) {
+      btn.classList.add('correct');
+    }
+    if (btn.dataset.value === selected && selected !== correct) {
+      btn.classList.add('wrong');
+    }
+  });
+  
+  const isCorrect = selected === correct;
+  const feedback = document.getElementById('feedback');
+  
+  answerLog.push({
+    question: document.getElementById('questionText').innerHTML,
+    selected: selected,
+    correct: correct,
+    isCorrect: isCorrect
+  });
+  
+  totalQuestions++;
+  
+  if (isCorrect) {
+    score++;
+    roundScore++;
+    correctAnswers++;
+    currentStreak++;
+    if (currentStreak > bestStreak) bestStreak = currentStreak;
+    
+    feedback.className = 'feedback correct';
+    feedback.innerHTML = `✅ Correct! Well done!`;
+    
+    setTimeout(() => {
+      currentQuestionIndex++;
+      loadQuestion();
+    }, 1500);
+  } else {
+    feedback.className = 'feedback wrong';
+    feedback.innerHTML = `❌ Incorrect. The correct answer is: <strong>${correct}</strong>`;
+    currentStreak = 0;
+    
+    document.getElementById('skipBtn').style.display = 'none';
+    document.getElementById('nextBtn').style.display = 'block';
+  }
+  
+  document.getElementById('scoreValue').textContent = score;
+  document.getElementById('streakValue').textContent = currentStreak;
+}
+
+// Skip question
+function skipQuestion() {
+  clearInterval(timerInterval);
+  
+  const item = currentQuestions[currentQuestionIndex];
+  const askForCode = Math.random() < 0.5;
+  const correct = askForCode ? item.code : item.label;
+  
+  answerLog.push({
+    question: document.getElementById('questionText').innerHTML,
+    selected: "SKIPPED",
+    correct: correct,
+    isCorrect: false
+  });
+  
+  const feedback = document.getElementById('feedback');
+  feedback.className = 'feedback wrong';
+  feedback.innerHTML = `⏭ Skipped! The correct answer was: <strong>${correct}</strong>`;
+  
+  // Mark correct button
+  const buttons = document.querySelectorAll('.choice-btn');
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    if (btn.dataset.value === correct) {
+      btn.classList.add('correct');
+    }
+  });
+  
+  currentStreak = 0;
+  document.getElementById('streakValue').textContent = currentStreak;
+  
+  document.getElementById('skipBtn').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'block';
+}
+
+// Next question
+function nextQuestion() {
+  currentQuestionIndex++;
+  loadQuestion();
+}
+
+// End round
+function endRound() {
+  clearInterval(timerInterval);
+  
+  document.getElementById('questionSection').style.display = 'none';
+  document.getElementById('roundComplete').style.display = 'block';
+  
+  const accuracy = roundScore > 0 ? Math.round((roundScore / currentQuestions.length) * 100) : 0;
+  
+  document.getElementById('roundScore').textContent = `${roundScore}/${currentQuestions.length}`;
+  document.getElementById('roundAccuracy').textContent = `${accuracy}% Accuracy`;
+}
+
+// Restart quiz
+function restartQuiz() {
+  if (confirm("Are you sure you want to restart? Your current progress will be lost.")) {
+    score = 0;
+    totalQuestions = 0;
+    correctAnswers = 0;
+    currentStreak = 0;
+    bestStreak = 0;
+    roundScore = 0;
+    answerLog = [];
+    
+    document.getElementById('scoreValue').textContent = score;
+    document.getElementById('streakValue').textContent = currentStreak;
+    
+    document.getElementById('categorySelector').style.display = 'block';
+    document.getElementById('questionSection').style.display = 'none';
+    document.getElementById('roundComplete').style.display = 'none';
+  }
+}
+
+// Show statistics
+function showStatistics() {
+  const modal = document.getElementById('statsModal');
+  const logContainer = document.getElementById('answerLog');
+  
+  const accuracy = totalQuestions > 0 ? Math.round((correctAnswers / totalQuestions) * 100) : 0;
+  
+  document.getElementById('statsScore').textContent = score;
+  document.getElementById('statsQuestions').textContent = totalQuestions;
+  document.getElementById('statsAccuracy').textContent = `${accuracy}%`;
+  document.getElementById('statsStreak').textContent = bestStreak;
+  
+  // Show recent answers
+  const recentLog = answerLog.slice(-10).reverse();
+  logContainer.innerHTML = recentLog.map(item => `
+    <div class="log-item">
+      <div class="log-question">${item.question.replace(/<strong>/g, '').replace(/<\/strong>/g, '')}</div>
+      <div class="log-answer">
+        <span>Your answer: <span class="${item.isCorrect ? 'log-correct' : 'log-wrong'}">${item.selected}</span></span>
+        ${!item.isCorrect ? `<span>Correct: <strong>${item.correct}</strong></span>` : ''}
+      </div>
+    </div>
+  `).join('');
+  
+  if (recentLog.length === 0) {
+    logContainer.innerHTML = '<div style="text-align: center; padding: 20px; color: #95a5a6;">No answers yet. Start playing!</div>';
+  }
+  
+  modal.style.display = 'flex';
+}
+
+// Event Listeners
+document.getElementById('startGameBtn').addEventListener('click', startNewRound);
+
+document.querySelectorAll('.cat-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    selectedCategory = this.dataset.category;
+  });
+});
+
+document.getElementById('skipBtn').addEventListener('click', skipQuestion);
+document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+document.getElementById('restartBtn').addEventListener('click', restartQuiz);
+document.getElementById('statsBtn').addEventListener('click', showStatistics);
+
+document.getElementById('nextRoundBtn').addEventListener('click', startNewRound);
+document.getElementById('changeCategoryBtn').addEventListener('click', function() {
+  document.getElementById('roundComplete').style.display = 'none';
+  document.getElementById('categorySelector').style.display = 'block';
+});
+
+document.getElementById('closeStatsBtn').addEventListener('click', function() {
+  document.getElementById('statsModal').style.display = 'none';
+});
+
+document.getElementById('statsModal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    this.style.display = 'none';
+  }
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+  if (e.key >= '1' && e.key <= '4') {
+    const index = parseInt(e.key) - 1;
+    const buttons = document.querySelectorAll('.choice-btn');
+    if (buttons[index] && !buttons[index].disabled) {
+      buttons[index].click();
+    }
+  }
+  
+  if (e.key === ' ' || e.key === 'Spacebar') {
+    e.preventDefault();
+    const skipBtn = document.getElementById('skipBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    if (skipBtn.style.display !== 'none') {
+      skipBtn.click();
+    } else if (nextBtn.style.display !== 'none') {
+      nextBtn.click();
+    }
+  }
+  
+  if (e.key === 'Escape') {
+    document.getElementById('statsModal').style.display = 'none';
+  }
+});
+
+// Initialize
+document.getElementById('scoreValue').textContent = score;
+document.getElementById('streakValue').textContent = currentStreak;
+</script>
+</body>
+</html>
